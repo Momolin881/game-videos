@@ -822,6 +822,8 @@
     .wx-bar .sep{ display: none; }
     .wx-bar .live-tag{ font-size: 19px; }
     .wx-bar .chev{ font-size: 15px; }
+    .update-bar{ padding: 12px 16px; gap: 10px; }
+    .update-bar .update-text{ font-size: 13px; }
   }
   /* ================= PHOTO ERA GALLERY (球場時代走廊) ================= */
   .era-page{ max-width: 1040px; margin: 0 auto; padding: 8px 24px 72px; }
@@ -1083,28 +1085,66 @@
   }
   .footer-contribute-btn:hover{ background: var(--blue-dim, var(--blue)); opacity: 0.9; }
 
+  .title-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .title-row h1{ margin: 0; }
+
   /* ================= LIVE 即時影像工具列 ================= */
   .wx-widget{
+    display: inline-block;
     margin-top: 28px;
     background: #050506;
     border: 1px solid var(--on-black-line);
     border-radius: 12px;
     overflow: hidden;
-    animation: wxGoldGlow 3.6s ease-in-out infinite;
   }
   @keyframes wxGoldGlow{
     0%, 100%{ box-shadow: 0 0 6px 0 var(--gold-glow); border-color: var(--on-black-line); }
     50%{ box-shadow: 0 0 22px 4px var(--gold-glow); border-color: var(--gold-dim); }
   }
   @media (prefers-reduced-motion: reduce){
-    .wx-widget{ animation: none; }
+    .update-bar{ animation: none; }
+  }
+  .update-bar{
+    margin-top: 12px;
+    background: #050506;
+    border: 1px solid var(--on-black-line);
+    border-radius: 12px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: wxGoldGlow 3.6s ease-in-out infinite;
+  }
+  .update-bar .update-tag{
+    font-family: 'Teko', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+  .update-bar .update-text{
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    color: var(--on-black-dim);
   }
   .wx-bar{
     display: flex;
     align-items: center;
     gap: 14px;
     padding: 18px 22px;
-    text-decoration: none;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
     font-family: 'Noto Sans TC', sans-serif;
   }
   .wx-bar .live-dot{
@@ -1170,20 +1210,27 @@
   </div>
   <div class="hero-body">
     <div class="eyebrow">2026 · Riverside Playoffs</div>
-    <h1>河濱NBA<span class="accent-char">季後賽</span></h1>
+    <div class="title-row">
+      <h1>河濱NBA<span class="accent-char">季後賽</span></h1>
+      <div class="wx-widget">
+        <button class="wx-bar" type="button" onclick="window.open('https://www.twipcam.com/cam/tpe-000077','_blank','noopener')">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-tag">LIVE</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="cam-name">環河快・詔安街</span>
+          <span class="chev"><span class="chev-dot" aria-hidden="true"></span>看球場即時影像 ↗</span>
+        </button>
+      </div>
+    </div>
     <p class="tagline">“ Somewhere Only We Know ”</p>
     <p class="lede">
       依比賽日自動更新在以下——馬上開啟最新戰況，點縮圖直接進場觀賽！
     </p>
 
-    <div class="wx-widget">
-      <a class="wx-bar" href="https://www.twipcam.com/cam/tpe-000077" target="_blank" rel="noopener">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span class="live-tag">LIVE</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span class="cam-name">環河快・詔安街</span>
-        <span class="chev"><span class="chev-dot" aria-hidden="true"></span>看球場即時影像 ↗</span>
-      </a>
+    <!-- 網站最新異動公告，文字由 momo 自行更新確認 -->
+    <div class="update-bar">
+      <span class="update-tag">The latest update:</span>
+      <span class="update-text">新增球員：偷偷、Frank</span>
     </div>
   </div>
 </div>
